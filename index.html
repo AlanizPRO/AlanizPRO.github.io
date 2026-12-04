@@ -733,5 +733,6 @@ if(TESTIMONIOS.length){
   document.getElementById("tgrid").innerHTML=TESTIMONIOS.map(t=>`<figure class="tcard"><blockquote>“${t.texto}”</blockquote><figcaption><b>${t.nombre}</b>${t.cargo?`<small>${t.cargo}</small>`:""}</figcaption></figure>`).join("");
 }
 </script>
+<script src="i18n.js" defer></script>
 </body>
 </html>
