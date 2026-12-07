@@ -33,6 +33,7 @@ p.intro{color:#cfcfd3;max-width:700px;margin:8px 0 18px}
 .card.on .check{background:var(--accent);border-color:var(--accent)}
 .card.on .check::after{content:"✓"}
 .dl{position:absolute;top:8px;right:88px;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:5px 10px;font:500 .7rem Inter;text-decoration:none;cursor:pointer}
+.bajar{position:absolute;top:40px;right:8px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:999px;padding:5px 10px;font:500 .7rem Inter;cursor:pointer;text-decoration:none}
 .ver{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:999px;padding:5px 10px;font:500 .7rem Inter;cursor:pointer}
 .ops{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:6px 0 14px;color:#cfcfd3;font-size:.9rem}
 .ops select{background:var(--card);color:var(--text);border:1px solid var(--line);padding:6px 8px;border-radius:6px;font:inherit}
@@ -56,11 +57,11 @@ dialog button{position:absolute;top:8px;right:8px;z-index:2;border:0;border-radi
 <body>
 <div class="wrap">
   <header><img src="../img/logo.png" alt="Carlos Alaniz"><h1>Videos para tu página</h1></header>
-  <p class="intro">Elige los videos de Carlos Alaniz que quieres mostrar en tu página web. Abajo se arma una galería lista para pegar: copias el código y lo pones en tu sitio. Los videos se reproducen desde aquí, no tienes que subir nada.</p>
+  <p class="intro">Elige los videos de Carlos Alaniz que quieres mostrar en tu página web. Abajo se arma una galería lista para pegar: copias el código y lo pones en tu sitio. Los videos se reproducen desde aquí, no tienes que subir nada.<br>Si prefieres tener los archivos, cada video tiene el botón <b>⬇ Descargar</b>, o puedes bajar todos los que elegiste con <b>"Descargar los elegidos"</b>.</p>
 
   <div class="paso">Paso 1</div><h2>Elige los videos</h2>
   <div class="bar" id="filtros"></div>
-  <div class="bar"><button id="todos">Marcar todos</button><button id="ninguno">Quitar todos</button><span class="cuenta" id="cuenta"></span></div>
+  <div class="bar"><button id="todos">Marcar todos</button><button id="ninguno">Quitar todos</button><button id="bajarTodos">⬇ Descargar los elegidos</button><span class="cuenta" id="cuenta"></span></div>
   <div class="grid" id="grid"></div>
 
   <div class="paso">Paso 2</div><h2>Así se verá en tu página</h2>
@@ -122,11 +123,12 @@ function pintar(){
   $("#grid").innerHTML = lista.map(v=>`
     <div class="card ${marcados.has(v.n)?"on":""}" data-n="${v.n}">
       <div class="ph" style="background-image:url('../${v.thumb}')"></div>
-      <span class="check"></span><button class="ver" data-v="../${v.video}">▶ Ver</button><a class="dl" href="../${v.video}" download title="Descargar video" onclick="event.stopPropagation()">⬇ Descargar</a>
+      <span class="check"></span><button class="ver" data-v="../${v.video}">▶ Ver</button><a class="bajar" href="../${v.video}" download="${nombreArchivo(v)}" title="Descargar este video">⬇ Descargar</a><a class="dl" href="../${v.video}" download title="Descargar video" onclick="event.stopPropagation()">⬇ Descargar</a>
       <div class="info"><small>${v.client}${v.year?" · "+v.year:""}</small><b>${v.title}</b></div>
     </div>`).join("");
   $("#grid").querySelectorAll(".card").forEach(c=>c.onclick=e=>{
     if (e.target.closest(".dl")) return;
+    if (e.target.closest(".bajar")) return;
     if (e.target.closest(".ver")) { const v=$("#video"); v.src=e.target.closest(".ver").dataset.v; $("#visor").showModal(); v.play().catch(()=>{}); return; }
     const n=+c.dataset.n; marcados.has(n)?marcados.delete(n):marcados.add(n); c.classList.toggle("on"); actualizar();
   });
@@ -135,6 +137,13 @@ function pintar(){
 $("#cerrar").onclick=()=>{ const v=$("#video"); v.pause(); v.removeAttribute("src"); v.load(); $("#visor").close(); };
 $("#todos").onclick=()=>{ videos.filter(v=>cat==="todos"||v.cat===cat).forEach(v=>marcados.add(v.n)); pintar(); };
 $("#ninguno").onclick=()=>{ videos.filter(v=>cat==="todos"||v.cat===cat).forEach(v=>marcados.delete(v.n)); pintar(); };
+function nombreArchivo(v){ return (`Carlos Alaniz - ${v.client} - ${v.title}${v.year?" "+v.year:""}`).replace(/[\\/:*?"<>|]/g,"").replace(/\s+/g," ").trim()+".mp4"; }
+/* Descarga uno por uno con pausa: muchos navegadores bloquean varias descargas simultáneas */
+$("#bajarTodos").onclick=async()=>{
+  const lista=elegidosEnOrden(); if(!lista.length){ toast("Elige al menos un video"); return; }
+  toast(`Descargando ${lista.length} video${lista.length>1?"s":""}…`);
+  for(const v of lista){ const a=document.createElement("a"); a.href="../"+v.video; a.download=nombreArchivo(v); document.body.appendChild(a); a.click(); a.remove(); await new Promise(r=>setTimeout(r,1200)); }
+};
 $("#tema").onchange=actualizar; $("#col").onchange=actualizar;
 async function copiar(texto, aviso){ try{ await navigator.clipboard.writeText(texto); toast(aviso); }catch(e){ prompt("Copia esto:", texto); } }
 $("#copiar").onclick=()=>{ if(!marcados.size){ toast("Elige al menos un video"); return; } copiar(codigoHtml(), "Código copiado"); };
