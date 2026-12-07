@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Elegir videos para tu página · Carlos Alaniz</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--card:#1a1a1d;--line:#2a2a2e;--text:#ececec;--muted:#9a9aa0;--accent:#e0a84f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-weight:300;line-height:1.55;padding-bottom:40px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{padding:24px 0 6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header img{height:34px;width:auto}
+h1{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(2rem,6vw,3rem);letter-spacing:.02em;line-height:1}
+h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:1.8rem;letter-spacing:.03em;margin:34px 0 10px}
+.paso{color:var(--accent);font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;font-weight:500}
+p.intro{color:#cfcfd3;max-width:700px;margin:8px 0 18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.bar button{border:1px solid var(--line);background:transparent;color:var(--text);padding:7px 12px;font:500 .72rem Inter;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;cursor:pointer}
+.bar button.on{background:var(--text);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:8px}}
+.card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;user-select:none;transition:opacity .15s,border-color .15s}
+.card:not(.on){opacity:.5}
+.card.on{border-color:var(--accent)}
+.card .ph{aspect-ratio:16/9;background:#222 center/cover no-repeat}
+.card .info{padding:8px 10px 10px}
+.card small{display:block;color:var(--accent);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase}
+.card b{display:block;font-weight:500;font-size:.9rem;line-height:1.25;margin-top:2px}
+.check{position:absolute;top:8px;left:8px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.6);border:2px solid #fff;display:grid;place-items:center;font-weight:700;color:#111}
+.card.on .check{background:var(--accent);border-color:var(--accent)}
+.card.on .check::after{content:"✓"}
+.ver{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:999px;padding:5px 10px;font:500 .7rem Inter;cursor:pointer}
+.ops{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:6px 0 14px;color:#cfcfd3;font-size:.9rem}
+.ops select{background:var(--card);color:var(--text);border:1px solid var(--line);padding:6px 8px;border-radius:6px;font:inherit}
+textarea{width:100%;min-height:150px;background:#000;color:#d6f5c9;border:1px solid var(--line);border-radius:8px;padding:12px;font:12px/1.45 ui-monospace,Menlo,monospace}
+.btn{display:inline-block;border:0;border-radius:999px;padding:11px 18px;font:600 .8rem Inter;cursor:pointer;background:var(--accent);color:#111;margin-top:10px}
+.btn.sec{background:transparent;border:1px solid var(--text);color:var(--text);margin-left:6px}
+.cuenta{color:var(--muted);font-size:.85rem;margin-left:8px}
+.vista{background:#fff;border-radius:8px;padding:10px;margin-top:10px}
+.vista iframe{width:100%;border:0;min-height:300px;display:block}
+.vista.oscuro{background:#111}
+.ayuda{color:var(--muted);font-size:.85rem;margin-top:10px}
+.ayuda li{margin:4px 0 4px 18px}
+dialog{border:0;padding:0;background:#000;max-width:min(900px,94vw);width:100%;border-radius:8px}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog video{display:block;width:100%;max-height:80vh}
+dialog button{position:absolute;top:8px;right:8px;z-index:2;border:0;border-radius:999px;padding:6px 12px;font:600 .8rem Inter;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--accent);color:#111;padding:10px 16px;border-radius:999px;font-weight:600;font-size:.85rem;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="../img/logo.png" alt="Carlos Alaniz"><h1>Videos para tu página</h1></header>
+  <p class="intro">Elige los videos de Carlos Alaniz que quieres mostrar en tu página web. Abajo se arma una galería lista para pegar: copias el código y lo pones en tu sitio. Los videos se reproducen desde aquí, no tienes que subir nada.</p>
+
+  <div class="paso">Paso 1</div><h2>Elige los videos</h2>
+  <div class="bar" id="filtros"></div>
+  <div class="bar"><button id="todos">Marcar todos</button><button id="ninguno">Quitar todos</button><span class="cuenta" id="cuenta"></span></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="paso">Paso 2</div><h2>Así se verá en tu página</h2>
+  <div class="ops">
+    <label>Fondo de tu página: <select id="tema"><option value="claro">Claro</option><option value="oscuro">Oscuro</option></select></label>
+    <label>Columnas: <select id="col"><option>2</option><option selected>3</option><option>4</option></select></label>
+  </div>
+  <div class="vista" id="vista"><iframe id="previa" title="Vista previa"></iframe></div>
+
+  <div class="paso">Paso 3</div><h2>Copia el código y pégalo en tu página</h2>
+  <textarea id="codigo" readonly></textarea>
+  <button class="btn" id="copiar">Copiar código</button><button class="btn sec" id="enlace">Copiar enlace de la galería</button>
+  <ul class="ayuda">
+    <li><b>WordPress:</b> agrega un bloque "HTML personalizado" y pega el código.</li>
+    <li><b>Wix:</b> Agregar → Insertar código → "Insertar HTML" y pega el código.</li>
+    <li><b>Squarespace / otros:</b> usa el bloque "Código" o "Embed/Insertar".</li>
+    <li>Si tu página no permite pegar código, usa "Copiar enlace de la galería" y ponlo como botón o enlace.</li>
+    <li>Si después quieres cambiar los videos, vuelve aquí, elige de nuevo y reemplaza el código.</li>
+  </ul>
+</div>
+<dialog id="visor"><button id="cerrar">Cerrar ✕</button><video id="video" controls playsinline></video></dialog>
+<div class="toast" id="toast"></div>
+<script>
+const SITIO = "https://carlosalanizfotografia.com";
+const CATS = {todos:"Todos",corporativo:"Eventos corporativos",comercial:"Comerciales y marca",redes:"Contenido para redes",conciertos:"Conciertos y cultura",social:"15 años y sociales"};
+const CLAVE = "alaniz-compartir-seleccion";
+const $ = s => document.querySelector(s);
+let videos = [], marcados = new Set(), cat = "todos";
+
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("show"),1800); }
+function guardar(){ try{ localStorage.setItem(CLAVE, JSON.stringify([...marcados])); }catch(e){} }
+function recuperar(){ try{ const v=JSON.parse(localStorage.getItem(CLAVE)); return Array.isArray(v)?v:null; }catch(e){ return null; } }
+
+function elegidosEnOrden(){ return videos.filter(v=>marcados.has(v.n)); }
+function urlGaleria(){
+  const codigos = elegidosEnOrden().map(v=>v.n).join(",");
+  return `${SITIO}/embed/?v=${codigos}&tema=${$("#tema").value}&col=${$("#col").value}`;
+}
+function codigoHtml(){
+  return `<iframe id="videos-alaniz" src="${urlGaleria()}" style="width:100%;border:0;min-height:520px" loading="lazy" allow="fullscreen; autoplay" title="Videos de Carlos Alaniz"></iframe>\n<script>addEventListener("message",function(e){if(e.origin==="${SITIO}"&&e.data&&e.data.tipo==="alaniz-embed-altura"){document.getElementById("videos-alaniz").style.height=e.data.alto+"px"}});<\/script>`;
+}
+function actualizar(){
+  $("#cuenta").textContent = `${marcados.size} de ${videos.length} videos elegidos`;
+  $("#codigo").value = marcados.size ? codigoHtml() : "Elige al menos un video en el paso 1.";
+  $("#vista").classList.toggle("oscuro", $("#tema").value==="oscuro");
+  const nueva = marcados.size ? urlGaleria().replace(SITIO, "..") : "about:blank";
+  if ($("#previa").dataset.src !== nueva) { $("#previa").dataset.src = nueva; $("#previa").src = nueva; }
+  guardar();
+}
+addEventListener("message", e => { if (e.data && e.data.tipo === "alaniz-embed-altura") $("#previa").style.height = e.data.alto + "px"; });
+
+function pintarFiltros(){
+  const presentes = ["todos", ...Object.keys(CATS).filter(c=>c!=="todos" && videos.some(v=>v.cat===c))];
+  $("#filtros").innerHTML = presentes.map(c=>`<button data-c="${c}" class="${c===cat?"on":""}">${CATS[c]||c}</button>`).join("");
+  $("#filtros").querySelectorAll("button").forEach(b=>b.onclick=()=>{ cat=b.dataset.c; pintarFiltros(); pintar(); });
+}
+function pintar(){
+  const lista = videos.filter(v=>cat==="todos"||v.cat===cat);
+  $("#grid").innerHTML = lista.map(v=>`
+    <div class="card ${marcados.has(v.n)?"on":""}" data-n="${v.n}">
+      <div class="ph" style="background-image:url('../${v.thumb}')"></div>
+      <span class="check"></span><button class="ver" data-v="../${v.video}">▶ Ver</button>
+      <div class="info"><small>${v.client}${v.year?" · "+v.year:""}</small><b>${v.title}</b></div>
+    </div>`).join("");
+  $("#grid").querySelectorAll(".card").forEach(c=>c.onclick=e=>{
+    if (e.target.closest(".ver")) { const v=$("#video"); v.src=e.target.closest(".ver").dataset.v; $("#visor").showModal(); v.play().catch(()=>{}); return; }
+    const n=+c.dataset.n; marcados.has(n)?marcados.delete(n):marcados.add(n); c.classList.toggle("on"); actualizar();
+  });
+  actualizar();
+}
+$("#cerrar").onclick=()=>{ const v=$("#video"); v.pause(); v.removeAttribute("src"); v.load(); $("#visor").close(); };
+$("#todos").onclick=()=>{ videos.filter(v=>cat==="todos"||v.cat===cat).forEach(v=>marcados.add(v.n)); pintar(); };
+$("#ninguno").onclick=()=>{ videos.filter(v=>cat==="todos"||v.cat===cat).forEach(v=>marcados.delete(v.n)); pintar(); };
+$("#tema").onchange=actualizar; $("#col").onchange=actualizar;
+async function copiar(texto, aviso){ try{ await navigator.clipboard.writeText(texto); toast(aviso); }catch(e){ prompt("Copia esto:", texto); } }
+$("#copiar").onclick=()=>{ if(!marcados.size){ toast("Elige al menos un video"); return; } copiar(codigoHtml(), "Código copiado"); };
+$("#enlace").onclick=()=>{ if(!marcados.size){ toast("Elige al menos un video"); return; } copiar(urlGaleria(), "Enlace copiado"); };
+
+fetch("videos.json?v="+Date.now()).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(data=>{
+  videos = data;
+  const previa = recuperar();
+  marcados = new Set((previa||[]).filter(n=>videos.some(v=>v.n===n)));
+  pintarFiltros(); pintar();
+}).catch(err=>{ $("#grid").innerHTML = `<p style="color:#f88">No se pudieron cargar los videos (${err.message}). Recarga la página.</p>`; });
+</script>
+</body>
+</html>

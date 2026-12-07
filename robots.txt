@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /compartir/
+Disallow: /embed/
 
 Sitemap: https://carlosalanizfotografia.com/sitemap.xml
