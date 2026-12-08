@@ -59,7 +59,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .hero-slides{position:relative;width:100%;height:min(50vh,520px);overflow:hidden;margin:0 0 40px}
 .hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:heroFade 48s infinite}
 .hero-slides img{border:0;outline:0;box-shadow:none}
-.hero-slides img:nth-child(1){animation-delay:0s;object-position:30% 0%}.hero-slides img:nth-child(2){animation-delay:8s}.hero-slides img:nth-child(3){animation-delay:16s}
+.hero-slides img:nth-child(1){animation-delay:0s}.hero-slides img:nth-child(2){animation-delay:8s}.hero-slides img:nth-child(3){animation-delay:16s}
 .hero-slides img:nth-child(4){animation-delay:24s}.hero-slides img:nth-child(5){animation-delay:32s}.hero-slides img:nth-child(6){animation-delay:40s}
 @keyframes heroFade{0%{opacity:0}3%{opacity:1}16.67%{opacity:1}19.67%{opacity:0}100%{opacity:0}}
 .hero-slides img:nth-child(1){animation-name:heroFadeFirst}
@@ -448,6 +448,7 @@ const CONTACTO = {
 };
 const HOJA_TITULOS = ""; // desactivado: Carlos prefiere que Claude edite todo desde el chat
 const HERO_VIDEO = "";     // id de Drive de un video para el fondo del inicio (opcional)
+const ENCUADRE = {"portada-1": "30% 0%", "portada-4": "50% 12%", "portada-6": "50% 0%"};  // qué parte se ve de cada foto recortada (se ajusta con el modo editor)
 const RETRATO = "fotos/g/bts-2-19.jpg";  // tu foto para "Sobre mí"
 const DETRAS = ["bts-2-17", "bts-3-7", "bts-1-8", "bts-3-9", "bts-2-0", "bts-3-11", "bts-1-14", "bts-3-12", "bts-1-18", "bts-3-14", "bts-2-29", "bts-3-16", "bts-1-28", "bts-3-17", "bts-2-10", "bts-3-18", "bts-1-0", "bts-3-20", "bts-1-7", "bts-3-21", "bts-1-9", "bts-3-22", "bts-1-12", "bts-3-23", "bts-1-22", "bts-1-27", "bts-2-23"];  // fotos de "Detrás de cámaras" (carpeta fotos/)
 
@@ -613,6 +614,45 @@ $("#yr").textContent=new Date().getFullYear();
 if(HERO_VIDEO) $("#heroBg").insertAdjacentHTML("afterbegin",`<iframe src="https://drive.google.com/file/d/${HERO_VIDEO}/preview" allow="autoplay"></iframe>`);
 else document.querySelector(".hero .wrap").insertAdjacentHTML("afterbegin",`<div class="hero-slides">${[1,2,3,4,5,6].map(n=>`<img src="img/portada/portada-${n}.jpg" alt="" loading="${n===1?"eager":"lazy"}">`).join("")}</div>`);
 if(RETRATO) $("#portrait").innerHTML=`<img src="${RETRATO}" alt="Carlos Alaniz">`;
+
+/* Encuadre de fotos recortadas: aplica ENCUADRE a portada, Detrás de cámaras y retrato */
+const fotoKey=src=>(src||"").split("/").pop().split("?")[0].replace(/\.[a-z]+$/i,"");
+function aplicarEncuadre(){document.querySelectorAll(".hero-slides img,#bts img,#portrait img").forEach(im=>{const k=fotoKey(im.getAttribute("src"));if(ENCUADRE[k])im.style.objectPosition=ENCUADRE[k]})}
+aplicarEncuadre();
+/* Modo ajuste: abrir la página con ?ajustar para mover las fotos con el dedo o el mouse */
+if(new URLSearchParams(location.search).get("editor")==="ca-fotos-77"){  /* enlace privado de Carlos; solo muestra vistas previas, no cambia la página para nadie */
+  const pos=Object.assign({},ENCUADRE),cambios={};
+  const fotos=[...[1,2,3,4,5,6].map(n=>({k:"portada-"+n,src:`img/portada/portada-${n}.jpg`,t:"Portada "+n,f:[["Compu","2.4/1"],["Celular","4/5"]]})),
+    ...(RETRATO?[{k:fotoKey(RETRATO),src:RETRATO,t:"Sobre mí",f:[["","4/5"]]}]:[]),
+    ...DETRAS.map((d,i)=>({k:d,src:`fotos/m/${d}.jpg`,t:"Detrás de cámaras "+(i+1),f:[["","1/1"]]}))];
+  const st=document.createElement("style");st.textContent=`#ajx{position:fixed;inset:0;z-index:9999;background:#0b0b0c;color:#eee;overflow:auto;font:15px Inter,system-ui,sans-serif;padding:16px 16px 110px}
+#ajx h2{font-size:1.3rem;margin:6px 0 4px}#ajx p.i{color:#aaa;margin:0 0 18px;max-width:640px}
+#ajx .it{margin:0 0 26px}#ajx .it b{display:block;margin-bottom:8px}#ajx .row{display:flex;gap:12px;flex-wrap:wrap}
+#ajx .fr{position:relative;overflow:hidden;background:#000;border:2px solid #333;border-radius:8px;cursor:grab;touch-action:none;width:min(100%,420px)}#ajx .fr.cel{width:min(46%,200px)}#ajx .fr.sq{width:160px}
+#ajx .fr img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}#ajx .fr small{position:absolute;left:6px;top:4px;background:rgba(0,0,0,.6);padding:1px 6px;border-radius:4px;font-size:11px}
+#ajx .it.mod .fr{border-color:#e0a84f}#ajx .bar{position:fixed;left:0;right:0;bottom:0;background:#141416;border-top:1px solid #333;padding:12px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#ajx button{font:600 14px Inter,system-ui;padding:12px 16px;border-radius:999px;border:0;cursor:pointer}#ajx .ok{background:#e0a84f;color:#111}#ajx .no{background:#2a2a2e;color:#eee}#ajx .msg{color:#e0a84f;font-size:13px}`;
+  document.head.appendChild(st);
+  const box=document.createElement("div");box.id="ajx";
+  box.innerHTML=`<h2>Ajustar fotos</h2><p class="i">Arrastra cada foto con el dedo o el mouse hasta que se vea la parte que quieres. Las que cambies se marcan en dorado. Al terminar toca "Copiar cambios" y pégalo en el chat con Claude.</p>`+
+    fotos.map((f,i)=>`<div class="it" data-i="${i}"><b>${f.t}</b><div class="row">${f.f.map(([n,a])=>`<div class="fr ${n==="Celular"?"cel":(a==="1/1"?"sq":"")}" style="aspect-ratio:${a}"><img src="${f.src}" loading="lazy" alt="">${n?`<small>${n}</small>`:""}</div>`).join("")}</div></div>`).join("")+
+    `<div class="bar"><button class="ok" id="ajCopy">Copiar cambios</button><button class="no" id="ajReset">Deshacer todo</button><button class="no" id="ajClose">Cerrar</button><span class="msg" id="ajMsg"></span></div>`;
+  document.body.appendChild(box);document.body.style.overflow="hidden";
+  const parse=v=>(v||"50% 50%").split(" ").map(x=>parseFloat(x));
+  const pintar=it=>{const f=fotos[it.dataset.i];it.querySelectorAll("img").forEach(im=>im.style.objectPosition=pos[f.k]||"50% 50%")};
+  box.querySelectorAll(".it").forEach(it=>{pintar(it);it.querySelectorAll(".fr").forEach(fr=>{let s=null;
+    fr.addEventListener("pointerdown",e=>{const f=fotos[it.dataset.i];s={x:e.clientX,y:e.clientY,p:parse(pos[f.k])};fr.setPointerCapture(e.pointerId)});
+    fr.addEventListener("pointermove",e=>{if(!s)return;const f=fotos[it.dataset.i],r=fr.getBoundingClientRect();
+      const x=Math.max(0,Math.min(100,s.p[0]-(e.clientX-s.x)/r.width*100)),y=Math.max(0,Math.min(100,s.p[1]-(e.clientY-s.y)/r.height*100));
+      pos[f.k]=`${Math.round(x)}% ${Math.round(y)}%`;cambios[f.k]=pos[f.k];it.classList.add("mod");pintar(it)});
+    ["pointerup","pointercancel"].forEach(ev=>fr.addEventListener(ev,()=>s=null));})});
+  $("#ajCopy").onclick=async()=>{const n=Object.keys(cambios).length;if(!n){$("#ajMsg").textContent="Todavía no moviste ninguna foto.";return}
+    const txt="AJUSTE DE FOTOS: "+JSON.stringify(cambios);
+    try{await navigator.clipboard.writeText(txt);$("#ajMsg").textContent=`Copiado (${n} foto${n>1?"s":""}). Pégalo en el chat con Claude.`}
+    catch(e){prompt("Copia este texto y pégalo en el chat con Claude:",txt)}};
+  $("#ajReset").onclick=()=>{Object.keys(cambios).forEach(k=>{delete cambios[k];pos[k]=ENCUADRE[k]});box.querySelectorAll(".it").forEach(it=>{it.classList.remove("mod");pintar(it)});$("#ajMsg").textContent=""};
+  $("#ajClose").onclick=()=>{box.remove();document.body.style.overflow=""};
+}
 
 renderVFilters(); renderVideos(); renderPhotos(); renderContact(); renderServicios();
 
