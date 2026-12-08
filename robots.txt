@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /compartir/
 Disallow: /embed/
+Disallow: /anuncios/
 
 Sitemap: https://carlosalanizfotografia.com/sitemap.xml
