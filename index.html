@@ -47,6 +47,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .links{display:flex;gap:28px;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
 .links a{opacity:.75;transition:opacity .2s}.links a:hover{opacity:1}
 .burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
+.links a{white-space:nowrap}
+@media (min-width:861px) and (max-width:1100px){.links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:24px 20px;gap:18px;border-bottom:1px solid var(--line)}.links.open{display:flex}.burger{display:block}}
 
 /* HERO */
 .hero{min-height:auto;display:block;position:relative;overflow:hidden;padding:110px 0 70px}
