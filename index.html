@@ -4,19 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* Siempre empezar arriba, salvo que el enlace traiga una sección (#) */if("scrollRestoration" in history)history.scrollRestoration="manual";if(!location.hash)window.scrollTo({top:0,left:0,behavior:"instant"});</script>
-<title>Carlos Alaniz · Fotografía y Video</title>
-<meta name="description" content="Carlos Alaniz, fotógrafo y productor audiovisual en Nicaragua. Cobertura de eventos corporativos, comerciales, documentales, 15 años y contenido para redes.">
-<meta property="og:title" content="Carlos Alaniz · Fotografía y Video">
-<meta property="og:description" content="Fotógrafo y productor audiovisual en Nicaragua. Bodas, eventos, comerciales y contenido para redes.">
+<title>Carlos Alaniz | Fotógrafo y Videógrafo en Nicaragua</title>
+<meta name="description" content="Carlos Alaniz, fotógrafo y videógrafo en Nicaragua con más de 20 años de experiencia: fotografía y video de bodas, eventos corporativos, comerciales, documentales y contenido para redes.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="geo.region" content="NI">
+<meta name="geo.placename" content="Nicaragua">
+<meta property="og:title" content="Carlos Alaniz | Fotógrafo y Videógrafo en Nicaragua">
+<meta property="og:description" content="Fotógrafo y videógrafo en Nicaragua. Bodas, eventos, comerciales y contenido para redes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://carlosalanizfotografia.com/">
 <meta property="og:image" content="https://carlosalanizfotografia.com/fotos/g/bts-2-19.jpg">
 <meta property="og:locale" content="es_NI">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Carlos Alaniz · Fotografía y Video">
-<meta name="twitter:description" content="Fotógrafo y productor audiovisual en Nicaragua.">
+<meta name="twitter:title" content="Carlos Alaniz | Fotógrafo y Videógrafo en Nicaragua">
+<meta name="twitter:description" content="Fotógrafo y videógrafo en Nicaragua.">
 <meta name="twitter:image" content="https://carlosalanizfotografia.com/fotos/g/bts-2-19.jpg">
 <link rel="canonical" href="https://carlosalanizfotografia.com/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://carlosalanizfotografia.com/#negocio", "name": "Carlos Alaniz Fotografía y Video", "alternateName": "Carlos Alaniz · Fotografía | Cinematografía", "description": "Carlos Alaniz, fotógrafo y videógrafo en Nicaragua con más de 20 años de experiencia: fotografía y video de bodas, eventos corporativos, comerciales, documentales y contenido para redes.", "url": "https://carlosalanizfotografia.com/", "image": "https://carlosalanizfotografia.com/fotos/g/bts-2-19.jpg", "logo": "https://carlosalanizfotografia.com/img/logo.png", "telephone": "+50588039928", "email": "carlosalanizfotografia@gmail.com", "address": {"@type": "PostalAddress", "addressCountry": "NI"}, "areaServed": {"@type": "Country", "name": "Nicaragua"}, "priceRange": "$$", "knowsLanguage": ["es", "en"], "serviceType": ["Fotógrafo", "Videógrafo", "Fotografía de bodas", "Video de bodas", "Fotografía de eventos", "Video corporativo", "Comerciales", "Contenido para redes sociales", "Fotografía de producto", "Documentales"], "founder": {"@id": "https://carlosalanizfotografia.com/#carlos"}, "sameAs": ["https://www.facebook.com/CarlosAlanizFotografia", "https://www.instagram.com/carlosalaniznic/"]}, {"@type": "Person", "@id": "https://carlosalanizfotografia.com/#carlos", "name": "Carlos Alaniz", "jobTitle": "Fotógrafo y videógrafo", "url": "https://carlosalanizfotografia.com/", "image": "https://carlosalanizfotografia.com/fotos/g/bts-2-19.jpg", "nationality": "Nicaragua", "worksFor": {"@type": "Organization", "name": "Dianas Films", "url": "https://dianasfilms.com/"}, "sameAs": ["https://www.facebook.com/CarlosAlanizFotografia", "https://www.instagram.com/carlosalaniznic/", "https://dianasfilms.com/"]}, {"@type": "WebSite", "@id": "https://carlosalanizfotografia.com/#web", "url": "https://carlosalanizfotografia.com/", "name": "Carlos Alaniz · Fotografía y Video", "inLanguage": "es"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -378,7 +382,7 @@ html:has(.modal.open),body:has(.modal.open){overscroll-behavior:none}
     <div class="reveal">
       <div class="eyebrow">Sobre mí</div>
       <h2>Carlos Alaniz</h2>
-      <p>Soy fotógrafo y productor audiovisual independiente con más de 20 años de experiencia en Nicaragua, y fundador de la productora <b>Dianas Films</b>. He trabajado con marcas como Moutai, Holcim, Pulse Media, Unilever, Dove y TRESemmé, cubriendo eventos, creando comerciales y produciendo contenido para redes.</p>
+      <p>Soy fotógrafo y productor audiovisual independiente con más de 20 años de experiencia en Nicaragua, y fundador de la productora <b><a href="https://dianasfilms.com/" rel="noopener">Dianas Films</a></b>. He trabajado con marcas como Moutai, Holcim, Pulse Media, Unilever, Dove y TRESemmé, cubriendo eventos, creando comerciales y produciendo contenido para redes.</p>
       <p>Me apasionan el cine independiente y la fotografía de aves. De ahí nacen mis proyectos propios: el documental social <i>La Luz de Diana</i>, el motoblog <i>Alaniz Moto Trip</i> y las piezas experimentales de <i>Ruido Visual</i>.</p>
     </div>
   </div>
@@ -578,7 +582,7 @@ function renderPhotos(){
   } else { pboda="Todas"; if(sub) sub.remove(); }
   const list=FOTOS.filter(p=>(pcat==="Todas"||p.cat===pcat)&&(pboda==="Todas"||p.title===pboda));
   $("#pmore").style.display=list.length>pshown?"":"none";
-  $("#pgrid").innerHTML=list.slice(0,pshown).map(p=>`<figure data-i="${FOTOS.indexOf(p)}"><img loading="lazy" src="${p.src}" width="${p.w||''}" height="${p.h||''}" alt="${p.title||''}"></figure>`).join("");
+  $("#pgrid").innerHTML=list.slice(0,pshown).map(p=>`<figure data-i="${FOTOS.indexOf(p)}"><img loading="lazy" src="${p.src}" width="${p.w||''}" height="${p.h||''}" alt="${(p.title?p.title+' · ':'')+(p.cat||'Fotografía')} · Carlos Alaniz, fotógrafo en Nicaragua"></figure>`).join("");
   $("#pgrid").querySelectorAll("figure").forEach(f=>f.onclick=()=>openPhoto(list,list.indexOf(FOTOS[f.dataset.i])));
 }
 
@@ -606,13 +610,13 @@ function renderContact(){
   $("#clist").innerHTML=rows.map(([k,v,u])=>`<a href="${u}" target="_blank" rel="noopener"><span>${v}</span><small>${k} ↗</small></a>`).join("");
 }
 
-$("#bts").innerHTML=DETRAS.map((s,i)=>`<button data-i="${i}" aria-label="Ver foto"><img loading="lazy" src="fotos/m/${s}.jpg" alt="Carlos Alaniz trabajando"></button>`).join("");
+$("#bts").innerHTML=DETRAS.map((s,i)=>`<button data-i="${i}" aria-label="Ver foto"><img loading="lazy" src="fotos/m/${s}.jpg" alt="Carlos Alaniz, videógrafo en Nicaragua, en rodaje"></button>`).join("");
 $("#bts").querySelectorAll("button").forEach(b=>b.onclick=()=>openPhoto(DETRAS.map(s=>({full:`fotos/g/${s}.jpg`,cat:"Detrás de cámaras",title:"Carlos Alaniz en acción"})),+b.dataset.i));
 $("#track").innerHTML=[...CLIENTES,...CLIENTES].map(c=>`<span>${c}</span>`).join("");
 $("#statVideos").textContent=VIDEOS.length+"+";
 $("#yr").textContent=new Date().getFullYear();
 if(HERO_VIDEO) $("#heroBg").insertAdjacentHTML("afterbegin",`<iframe src="https://drive.google.com/file/d/${HERO_VIDEO}/preview" allow="autoplay"></iframe>`);
-else document.querySelector(".hero .wrap").insertAdjacentHTML("afterbegin",`<div class="hero-slides">${[1,2,3,4,5,6].map(n=>`<img src="img/portada/portada-${n}.jpg" alt="" loading="${n===1?"eager":"lazy"}">`).join("")}</div>`);
+else document.querySelector(".hero .wrap").insertAdjacentHTML("afterbegin",`<div class="hero-slides">${[1,2,3,4,5,6].map(n=>`<img src="img/portada/portada-${n}.jpg" alt="Carlos Alaniz, fotógrafo y videógrafo en Nicaragua, trabajando" loading="${n===1?"eager":"lazy"}">`).join("")}</div>`);
 if(RETRATO) $("#portrait").innerHTML=`<img src="${RETRATO}" alt="Carlos Alaniz">`;
 
 /* Encuadre de fotos recortadas: aplica ENCUADRE a portada, Detrás de cámaras y retrato */
